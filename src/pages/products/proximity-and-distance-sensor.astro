@@ -1,0 +1,42 @@
+---
+import ProductDetails from '~/components/ProductDetails.astro';
+
+const product = {
+  title: 'VL53L0X Distance and Proximity Sensor',
+  subtitle: 'Contactless Distance Measurement with Infrared Light',
+  description:
+    'The VL53L0X uses time-of-flight technology to measure object distance without contact. Its infrared emitter and detector provide readings in millimetres over I²C, with MYOSA library support for distance displays, robotics and fill-level projects. It measures up to 2 m under suitable target, lighting and configuration conditions.',
+  images: [
+    '/images/products/VL53L0X_1.png',
+    '/images/products/VL53L0X_2.png',
+    '/images/products/VL53L0X_3.png',
+  ],
+  features: [
+    'Contactless optical distance measurement',
+    'Integrated 940 nm VCSEL emitter and SPAD detector array',
+    'Infrared filtering to reduce ambient-light interference',
+    'Single and continuous readings through the MYOSA library',
+    'Configurable measurement timing, range status and error reporting',
+  ],
+  applications: [
+    'Digital distance displays using an OLED or LCD',
+    'Obstacle-avoiding robots with distance-based controls',
+    'Fill-level indicators for opaque containers holding solid objects',
+  ],
+  specifications: [
+    { label: 'Supply Voltage', value: '2.6–3.5 V (sensor IC, 2.8 V nominal)' },
+    { label: 'Communication', value: 'I²C, up to 400 kHz' },
+    { label: 'Temperature Range', value: '−20 °C to +70 °C (sensor IC)' },
+  ],
+  resources: [
+    { label: 'VL53L0X Datasheet', link: 'https://www.st.com/resource/en/datasheet/vl53l0x.pdf' },
+    {
+      label: 'Getting Started Guide',
+      link: 'https://wiki.myosa-sensors.org/docs/hardware-documentation-and-code-guide/proximity-and-distance-sensor/',
+    },
+    { label: 'VL53L0X Library', link: 'https://github.com/myosa-sensors/arduino-libraries/tree/main/ProximityAndDistance' },
+  ],
+};
+---
+
+<ProductDetails {...product} />

@@ -1,0 +1,41 @@
+---
+import ProductDetails from '~/components/ProductDetails.astro';
+
+const product = {
+  title: 'MAX30100 Heart Rate and SpO₂ Sensor',
+  subtitle: 'Optical Heart-Rate Monitoring and Blood Oxygen Estimation',
+  description:
+    'The MAX30100 combines red and infrared LEDs, a photodetector and a low-noise analog front end to capture pulse signals for heart-rate monitoring and estimated blood oxygen saturation (SpO₂). With I²C communication and MYOSA library support, it is suitable for fingertip displays, pulse-waveform viewing and educational data-logging projects.',
+  images: [
+    '/images/products/MAX30100_1.png',
+    '/images/products/MAX30100_2.png',
+    '/images/products/MAX30100_3.png',
+  ],
+  features: [
+    'Combined heart-rate and estimated SpO₂ sensing',
+    'Integrated red and infrared LEDs with a photodetector',
+    '13–16-bit ADC resolution, depending on LED pulse width',
+    'Programmable sampling rate and LED current',
+    'Ambient-light cancellation and low-power operation',
+  ],
+  applications: ['Fingertip heart-rate and SpO₂ displays', 'Pulse-waveform viewing', 'Heart-rate data logging'],
+  specifications: [
+    { label: 'Supply Voltage', value: '3.3 V (module)' },
+    { label: 'Communication', value: 'I²C' },
+    { label: 'Temperature Range', value: '−40 °C to +85 °C (sensor IC)' },
+  ],
+  resources: [
+    {
+      label: 'MAX30100 Datasheet',
+      link: 'https://www.analog.com/media/en/technical-documentation/data-sheets/max30100.pdf',
+    },
+    {
+      label: 'Getting Started Guide',
+      link: 'https://wiki.myosa-sensors.org/docs/hardware-documentation-and-code-guide/heart-rate-and-spo2-sensor/',
+    },
+    { label: 'MAX30100 Library', link: 'https://github.com/myosa-sensors/arduino-libraries/tree/main/HeartRateAndSpO2' },
+  ],
+};
+---
+
+<ProductDetails {...product} />

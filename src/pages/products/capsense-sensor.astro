@@ -1,0 +1,38 @@
+---
+import ProductDetails from '~/components/ProductDetails.astro';
+
+const product = {
+  title: 'MYOSA CapSense Sensor',
+  subtitle: 'Capacitance Changes Measured as Frequency',
+  description:
+    'MYOSA CapSense converts capacitance changes around an insulated sensing comb into frequency using an LM358B oscillator and a CH32V003 counter. Raw I²C readings support liquid detection, material comparison and soil-response experiments. Calibrate each experiment to relate frequency to the property you want to measure.',
+  images: ['/images/products/CapSense_1.png', '/images/products/CapSense_2.png'],
+  features: [
+    'Solder-mask-covered comb for capacitive sensing experiments',
+    'Raw frequency output in Hz without automatic smoothing',
+    '100 ms counting window with 10 Hz count resolution',
+    'Measurement status and sequence counter for diagnostics',
+    'I²C communication with MYOSA library support',
+  ],
+  applications: [
+    'Liquid-detection experiments with the electronics kept dry',
+    'Material comparison using frequency changes',
+    'Soil-response experiments with student-designed calibration',
+  ],
+  specifications: [
+    { label: 'Supply Voltage', value: '3.3 V (power and logic)' },
+    { label: 'Communication', value: 'I²C, 100 kHz' },
+    { label: 'Output', value: 'Raw frequency (Hz)' },
+  ],
+  resources: [
+    { label: 'LM358B Component Datasheet', link: 'https://www.ti.com/lit/ds/symlink/lm358b.pdf' },
+    {
+      label: 'Getting Started Guide',
+      link: 'https://wiki.myosa-sensors.org/docs/hardware-documentation-and-code-guide/capsense-sensor/',
+    },
+    { label: 'CapSense Library', link: 'https://github.com/myosa-sensors/arduino-libraries/tree/main/CapSense' },
+  ],
+};
+---
+
+<ProductDetails {...product} />

@@ -9,6 +9,9 @@ const productLinkData = [
     { text: 'OLED Display', href: '/products/oled-display' },
     { text: 'Air Quality Sensor', href: '/products/air-quality-sensor' },
     { text: 'Actuator', href: '/products/actuator' },
+    { text: 'Heart Rate + SpO₂ Sensor', href: '/products/heart-rate-and-spo2-sensor' },
+    { text: 'Distance + Proximity Sensor', href: '/products/proximity-and-distance-sensor' },
+    { text: 'CapSense Sensor', href: '/products/capsense-sensor' },
 ]
 const kitsLinkData = [
     { text: 'MYOSA Mini', href: '/kits/myosa-mini' },

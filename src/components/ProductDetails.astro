@@ -1,0 +1,49 @@
+---
+import Breadcrumbs from '~/components/Breadcrumbs.astro';
+import List from '~/components/List.astro';
+import Swiper from '~/components/Swiper.astro';
+import Table from '~/components/Table.astro';
+import Layout from '~/layouts/PageLayout.astro';
+
+interface Props {
+  title: string;
+  subtitle: string;
+  description: string;
+  images: string[];
+  features: string[];
+  applications: string[];
+  specifications: { label: string; value: string }[];
+  resources: { label: string; link: string }[];
+}
+
+const { title, subtitle, description, images, features, applications, specifications, resources } = Astro.props;
+const canonical = new URL(Astro.url.pathname, 'https://myosa-sensors.org').href;
+---
+
+<Layout metadata={{ title, description, canonical }}>
+  <div class="py-8 max-w-5xl mx-auto px-4 sm:px-8 flex flex-col gap-10">
+    <Breadcrumbs
+      labelLinkArray={[
+        { label: 'Home', link: '/' },
+        { label: 'Products', link: '#' },
+        { label: title, link: '#' },
+      ]}
+    />
+
+    <div class="flex flex-col-reverse md:flex-row gap-10 [&_.thumbnail]:size-16 sm:[&_.thumbnail]:size-24">
+      <Swiper images={images} />
+      <div class="max-w-sm gap-3 flex flex-col">
+        <h1 class="text-3xl font-bold">{title}</h1>
+        <p class="text-xl">{subtitle}</p>
+        <p>{description}</p>
+      </div>
+    </div>
+
+    <div class="py-10 gap-20">
+      <List title="Key Features" list={features} />
+      <List title="Applications" list={applications} />
+      <Table title="Specifications" data={specifications} />
+      <Table title="Documents & Resources" data={resources} />
+    </div>
+  </div>
+</Layout>
